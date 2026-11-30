@@ -1,4 +1,7 @@
 const app = {
+  // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`).
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
+  productId: "persona-json",
   name: "persona.json",
   tagline: "Non-human identity specification",
   description:
