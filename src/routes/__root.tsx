@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 
+import ogImage from "@/assets/og/og.png?url";
 import { ErrorBoundary, NotFound } from "@/components/layout";
 import app from "@/lib/config/app.config";
 import appCss from "@/lib/styles/globals.css?url";
@@ -13,6 +14,14 @@ import { getThemeServerFn } from "@/server/functions/theme";
 
 import type { QueryClient } from "@tanstack/react-query";
 import type { PropsWithChildren } from "react";
+
+/**
+ * Share image, imported so Vite fingerprints its URL (`/assets/og-<hash>.png`).
+ * Link previews cache an image by URL for days, so a changed image must get a
+ * new URL, and the hash does that automatically. The unversioned
+ * `public/og.png` copy keeps serving links already shared
+ */
+const OG_IMAGE = new URL(ogImage, app.url).toString();
 
 /**
  * Root route.
@@ -54,7 +63,7 @@ export const Route = createRootRouteWithContext<{
       },
       {
         property: "og:image",
-        content: `${app.url}/og.png`,
+        content: OG_IMAGE,
       },
       {
         property: "og:image:width",
@@ -78,7 +87,7 @@ export const Route = createRootRouteWithContext<{
       },
       {
         name: "twitter:image",
-        content: `${app.url}/og.png`,
+        content: OG_IMAGE,
       },
       {
         name: "twitter:creator",
