@@ -1,3 +1,4 @@
+import { jsonLdScript, webSiteJsonLd } from "@omnidotdev/providers/seo";
 import {
   HeadContent,
   Outlet,
@@ -117,18 +118,7 @@ export const Route = createRootRouteWithContext<{
         href: "/brand/apple-touch-icon.png",
       },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: app.name,
-          url: app.url,
-          description: app.description,
-        }),
-      },
-    ],
+    scripts: [jsonLdScript(webSiteJsonLd(app))],
   }),
   loader: () => getThemeServerFn(),
   errorComponent: ErrorBoundary,
